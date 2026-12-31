@@ -6,7 +6,7 @@
 export const personal = {
   name: {
     display: "HARIPRAKASH A",
-    short: "HA",
+    short: "HPA",
   },
   primaryRole: "Full Stack & AI Engineer",
   roleVariants: [
@@ -34,8 +34,9 @@ export const personal = {
     resume: "https://drive.google.com/file/d/1F8vBAL5zuDsYxPB-ls7q31eFirNjepnd/view?usp=sharing",
     github: "https://github.com/hariprakash0804",
     linkedin: "https://www.linkedin.com/in/hariprakashanbarasan",
+    linkedin: "https://www.linkedin.com/in/hariprakashanbarasan",
   },
-  avatar: "/profile.png",
+  avatar: "./HARIPRAKASH.png",
 };
 
 /* ------------------------------------------------------------------ */
@@ -330,6 +331,18 @@ export const experience: Experience[] = [
       "Completed hands-on projects involving cloud infrastructure and analytical operations.",
     ],
   },
+  {
+    role: "AI Engineer",
+    company: "Global Knowledge Technologies",
+    duration: "Jan 2026 – Sep 2026",
+    location: "Bangalore",
+    bullets: [
+      "Architected and built AetherLMS, a full-stack enterprise Learning Management System, from scratch — designing 42 domains and ~1,100 features across a 17-phase build specification.",
+      "Made key architecture decisions, including migrating from Prisma/PostgreSQL to Sequelize/MySQL and replacing paid third-party services with self-hosted alternatives such as a custom mock payment engine.",
+      "Debugged a modal-clipping regression across 27 files and a Core Web Vitals (FID) performance regression, tracing both issues to root cause.",
+      "Built HPECMobileApp's DB-to-screen field traceability audit toolchain, tracing field usage from database to UI across PostgreSQL, Sequelize-TypeScript, Express, Zustand, and React Native.",
+    ],
+},
 ];
 
 /* ------------------------------------------------------------------ */
@@ -348,13 +361,13 @@ export const education: Education[] = [
     degree: "Bachelor of Technology (B.Tech) in Information Technology",
     school: "K.S.R Institute for Engineering and Technology, Tiruchengode",
     year: "2022 – 2026",
-    note: "CGPA: 8.343",
+    note: "CGPA: 8.43",
   },
   {
     degree: "Minor Degree in Sensor Technologies and IoT",
     school: "K.S.R Institute for Engineering and Technology, Tiruchengode",
     year: "2022 – 2026",
-    note: "CGPA: 8.333",
+    note: "CGPA: 8.33",
   },
   {
     degree: "Higher Secondary Education (HSC)",
