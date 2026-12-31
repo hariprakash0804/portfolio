@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
+import { sound } from "@/lib/sound";
 
 export function GlobalInteractions() {
   useEffect(() => {
@@ -75,8 +76,30 @@ export function GlobalInteractions() {
       gsap.to(target, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" });
     };
 
+    let lastHoveredEl: Element | null = null;
+    const interactiveSelector = "a, button, [role='button'], .project-card";
+
+    const handleGlobalHover = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest(interactiveSelector);
+      if (target && target !== lastHoveredEl) {
+        lastHoveredEl = target;
+        sound.playHover();
+      } else if (!target) {
+        lastHoveredEl = null;
+      }
+    };
+
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement)?.closest(interactiveSelector);
+      if (target) {
+        sound.playClick();
+      }
+    };
+
     document.addEventListener("mousemove", handleMouseMove);
     document.addEventListener("mouseout", handleMouseLeave);
+    document.addEventListener("mouseover", handleGlobalHover, { passive: true });
+    document.addEventListener("click", handleGlobalClick, { passive: true });
 
     return () => {
       if (lenis) {
@@ -84,6 +107,8 @@ export function GlobalInteractions() {
       }
       document.removeEventListener("mousemove", handleMouseMove);
       document.removeEventListener("mouseout", handleMouseLeave);
+      document.removeEventListener("mouseover", handleGlobalHover);
+      document.removeEventListener("click", handleGlobalClick);
     };
   }, []);
 
