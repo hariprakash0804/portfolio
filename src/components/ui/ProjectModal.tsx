@@ -33,12 +33,12 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.92, y: 20 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-amber-500/30 bg-[#0D0D14] p-6 shadow-[0_0_80px_rgba(245,158,11,0.15)] sm:p-8"
+          className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-accent/30 bg-[#0D0D14] p-6 shadow-[0_0_80px_rgba(var(--accent-rgb),0.18)] sm:p-8"
         >
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-400 transition-colors hover:border-amber-500/50 hover:text-white"
+            className="absolute top-6 right-6 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-gray-400 transition-colors hover:border-accent/50 hover:text-white"
             aria-label="Close modal"
           >
             <X size={20} />
@@ -65,7 +65,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             
             <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-end justify-between gap-3 sm:gap-4">
               <div>
-                <span className="inline-block rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-amber-400 mb-2">
+                <span className="inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs uppercase tracking-widest text-accent mb-2">
                   {project.category}
                 </span>
                 <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">
@@ -79,7 +79,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={sanitizeUrl(project.liveUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-full bg-amber-500 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#050508] transition-transform hover:scale-105 shadow-lg shadow-amber-500/30"
+                    className="flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#050508] transition-transform hover:scale-105 shadow-[0_8px_24px_rgba(var(--accent-rgb),0.3)]"
                   >
                     <span>Live App</span>
                     <ExternalLink size={16} />
@@ -90,7 +90,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     href={sanitizeUrl(project.githubUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-transform hover:scale-105 hover:border-amber-500"
+                    className="flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-transform hover:scale-105 hover:border-accent"
                   >
                     <GithubIcon size={16} />
                     <span>GitHub</span>

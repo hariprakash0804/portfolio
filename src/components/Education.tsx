@@ -33,7 +33,7 @@ export function Education() {
                 whileHover={{ x: 8 }}
                 className="glow-card group flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl border border-white/10 bg-[#0D0D14] p-6 shadow-xl"
               >
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 transition-all group-hover:bg-amber-500/20 group-hover:scale-110">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent border border-accent/20 transition-all group-hover:bg-accent/20 group-hover:scale-110">
                   <motion.div
                     initial={{ rotate: 0 }}
                     whileInView={{ rotate: [0, -10, 10, -5, 0] }}
@@ -54,7 +54,7 @@ export function Education() {
                       {item.year}
                     </span>
                   </div>
-                  <p className="mt-1 font-mono text-xs text-amber-400">{item.school}</p>
+                  <p className="mt-1 font-mono text-xs text-accent">{item.school}</p>
                   <p className="mt-2 text-sm text-gray-300 font-medium">{item.note}</p>
                 </div>
               </motion.div>

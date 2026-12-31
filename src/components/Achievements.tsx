@@ -13,7 +13,7 @@ const typeIcons = {
 };
 
 const typeColors = {
-  record: "text-amber-400 bg-amber-500/10 border-amber-500/30",
+  record: "text-accent bg-accent/10 border-accent/30",
   award: "text-emerald-400 bg-emerald-500/10 border-emerald-500/30",
   participation: "text-indigo-400 bg-indigo-500/10 border-indigo-500/30",
 };
@@ -53,7 +53,7 @@ export function Achievements() {
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-white">{ach.title}</h3>
-                    <p className="mt-0.5 font-mono text-xs text-amber-400">{ach.event}</p>
+                    <p className="mt-0.5 font-mono text-xs text-accent">{ach.event}</p>
                     <p className="mt-2 text-sm leading-relaxed text-gray-300">{ach.description}</p>
                     <span className="mt-3 inline-block rounded-full border border-white/10 bg-white/5 px-3 py-0.5 font-mono text-xs text-gray-400">
                       {ach.year}
@@ -73,8 +73,8 @@ export function Achievements() {
           variants={fadeUp}
           className="mt-16"
         >
-          <h3 className="mb-6 flex items-center justify-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-amber-400">
-            <Users size={18} className="text-amber-400" />
+          <h3 className="mb-6 flex items-center justify-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-accent">
+            <Users size={18} className="text-accent" />
             Positions of Responsibility
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -84,7 +84,7 @@ export function Achievements() {
                 whileHover={{ y: -3 }}
                 className="glow-card rounded-xl border border-white/10 bg-[#0D0D14] p-5 text-center"
               >
-                <div className="text-base font-bold text-amber-400">{r.role}</div>
+                <div className="text-base font-bold text-accent">{r.role}</div>
                 <div className="mt-1 text-sm font-medium text-gray-200">{r.organization}</div>
                 <div className="mt-2 font-mono text-xs text-gray-400">{r.period}</div>
               </motion.div>
@@ -100,8 +100,8 @@ export function Achievements() {
           variants={fadeUp}
           className="mt-16"
         >
-          <h3 className="mb-6 flex items-center justify-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-amber-400">
-            <FileText size={18} className="text-amber-400" />
+          <h3 className="mb-6 flex items-center justify-center gap-2 font-mono text-sm font-bold uppercase tracking-wider text-accent">
+            <FileText size={18} className="text-accent" />
             Paper Presentations
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -117,7 +117,7 @@ export function Achievements() {
                 <div>
                   <div className="text-sm font-bold text-gray-200">{p.title}</div>
                   <div className="mt-1 font-mono text-xs text-gray-400">{p.venue}</div>
-                  <div className="mt-1 font-mono text-xs text-amber-400">{p.year}</div>
+                  <div className="mt-1 font-mono text-xs text-accent">{p.year}</div>
                 </div>
               </motion.div>
             ))}

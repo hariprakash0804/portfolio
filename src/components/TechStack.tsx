@@ -47,16 +47,16 @@ export function TechStack() {
               type="button"
               onClick={() => setActive(cat)}
               className={cn(
-                "rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer magnetic",
+                "relative rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer magnetic",
                 active === cat
-                  ? "bg-amber-500 text-[#050508] shadow-lg shadow-amber-500/25"
-                  : "border border-white/10 bg-white/5 text-gray-400 hover:border-amber-500/50 hover:text-white"
+                  ? "text-[#050508]"
+                  : "border border-white/10 bg-white/5 text-gray-400 hover:border-accent/50 hover:text-white"
               )}
             >
               {active === cat && (
                 <motion.span
                   layoutId="tech-filter-pill"
-                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-accent to-accent-secondary shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-accent to-accent-secondary shadow-[0_0_20px_rgba(var(--accent-rgb),0.35)]"
                   transition={{ type: "spring", stiffness: 380, damping: 30 }}
                 />
               )}
@@ -88,7 +88,7 @@ export function TechStack() {
               >
                 <SpotlightCard className="h-full">
                   <div className="flex flex-col items-center justify-center p-5 text-center">
-                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 font-mono text-sm font-bold text-amber-400 transition-all group-hover:border-amber-500/50 group-hover:bg-amber-500/20 group-hover:scale-110">
+                    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 font-mono text-sm font-bold text-accent transition-all group-hover:border-accent/50 group-hover:bg-accent/20 group-hover:scale-110">
                       {BrandIcon({ name: tech.name, size: 24 }) || tech.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div className="text-xs font-mono font-semibold text-gray-200">{tech.name}</div>

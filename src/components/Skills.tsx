@@ -35,11 +35,11 @@ function SkillBar({ name, level }: { name: string; level: number }) {
   return (
     <div className="group">
       <div className="mb-2 flex justify-between text-sm">
-        <span className="font-mono text-xs font-medium text-gray-300 group-hover:text-amber-400 transition-colors flex items-center gap-1.5">
+        <span className="font-mono text-xs font-medium text-gray-300 group-hover:text-accent transition-colors flex items-center gap-1.5">
           <BrandIcon name={name} size={14} />
           {name}
         </span>
-        <span className="text-amber-400 font-mono text-xs font-semibold">
+        <span className="text-accent font-mono text-xs font-semibold">
           <AnimatedPercent level={level} />
         </span>
       </div>
@@ -49,9 +49,9 @@ function SkillBar({ name, level }: { name: string; level: number }) {
           whileInView={{ width: `${level}%` }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="relative h-full rounded-full bg-gradient-to-r from-amber-500 to-indigo-500"
+          className="relative h-full rounded-full bg-gradient-to-r from-accent to-accent-secondary"
         >
-          <div className="absolute inset-0 rounded-full bg-amber-400 blur-xs opacity-40" />
+          <div className="absolute inset-0 rounded-full bg-accent blur-xs opacity-40" />
         </motion.div>
       </div>
     </div>
@@ -105,7 +105,7 @@ export function Skills() {
                   {duplicated.map((item, i) => (
                     <div
                       key={`${item}-${i}`}
-                      className="magnetic inline-flex h-9 items-center justify-center gap-2 rounded-full border border-white/10 bg-[#0D0D14] px-4 font-mono text-xs font-medium text-gray-300 transition-all duration-300 hover:border-amber-500/50 hover:bg-amber-500/10 hover:text-amber-400 md:hover:-translate-y-1 hover:shadow-[0_0_16px_rgba(245,158,11,0.2)]"
+                      className="magnetic inline-flex h-9 items-center justify-center gap-2 rounded-full border border-white/10 bg-[#0D0D14] px-4 font-mono text-xs font-medium text-gray-300 transition-all duration-300 hover:border-accent/50 hover:bg-accent/10 hover:text-accent md:hover:-translate-y-1 hover:shadow-[0_0_16px_rgba(var(--accent-rgb),0.2)]"
                     >
                       <BrandIcon name={item} size={15} />
                       <span>{item}</span>
@@ -131,10 +131,10 @@ export function Skills() {
               variants={fadeUp}
               whileHover={{ y: -6 }}
             >
-              <SpotlightCard className="p-6 h-full border border-white/5 bg-[#0D0D14]/90 backdrop-blur-md">
-                <h3 className="mb-6 flex items-center gap-2 font-display text-base font-bold uppercase tracking-wider text-amber-400">
+              <SpotlightCard className="p-6 h-full">
+                <h3 className="mb-6 flex items-center gap-2 font-display text-base font-bold uppercase tracking-wider text-accent">
                   <span className="text-lg">{categoryIcons[category.category] || "📦"}</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                   {category.category}
                 </h3>
                 <div className="space-y-4">

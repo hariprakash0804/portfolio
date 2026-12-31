@@ -24,7 +24,7 @@ export function Experience() {
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-0 left-6 h-full w-[2px] origin-top bg-gradient-to-b from-amber-500 via-indigo-500 to-transparent md:left-1/2 md:-translate-x-px"
+            className="absolute top-0 left-6 h-full w-[2px] origin-top bg-gradient-to-b from-accent via-accent-secondary to-transparent md:left-1/2 md:-translate-x-px"
           />
 
           {experience.map((job, i) => (
@@ -50,7 +50,7 @@ export function Experience() {
                   className="glow-card rounded-2xl border border-white/10 bg-[#0D0D14] p-6 shadow-xl"
                 >
                   <div
-                    className={`flex items-center gap-2 font-mono text-xs font-semibold text-amber-400 ${
+                    className={`flex items-center gap-2 font-mono text-xs font-semibold text-accent ${
                       i % 2 === 0 ? "md:justify-end" : ""
                     }`}
                   >
@@ -73,7 +73,7 @@ export function Experience() {
                           i % 2 === 0 ? "md:flex-row-reverse" : ""
                         }`}
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                         {bullet}
                       </li>
                     ))}
@@ -81,7 +81,7 @@ export function Experience() {
                 </motion.div>
               </div>
 
-              {/* Timeline dot with amber glow */}
+              {/* Timeline dot with accent glow */}
               <motion.div
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
@@ -89,8 +89,8 @@ export function Experience() {
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
                 className="absolute top-6 left-6 flex h-4 w-4 -translate-x-1/2 items-center justify-center md:left-1/2"
               >
-                <span className="absolute h-8 w-8 rounded-full bg-amber-500/20 animate-pulse-glow" />
-                <span className="relative h-3 w-3 rounded-full bg-amber-500 shadow-lg shadow-amber-500/50" />
+                <span className="absolute h-8 w-8 rounded-full bg-accent/20 animate-pulse-glow" />
+                <span className="relative h-3 w-3 rounded-full bg-accent shadow-[0_0_12px_rgba(var(--accent-rgb),0.6)]" />
               </motion.div>
             </motion.div>
           ))}

@@ -27,6 +27,15 @@ export function Hero() {
       {/* Background Layer — WebGL/Canvas Particle Field */}
       <GradientMesh />
 
+      {/* Subtle Grid Pattern with Radial Fade */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 bg-grid-pattern opacity-60"
+        style={{
+          maskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(ellipse 70% 60% at 50% 45%, black 20%, transparent 80%)",
+        }}
+      />
+
       {/* Midground Layer — Ghost Watermark Typography */}
       <div className="pointer-events-none absolute right-4 top-1/2 z-1 select-none -translate-y-1/2 -rotate-2 opacity-10 blur-[0.5px] hidden sm:block sm:right-12">
         <span
@@ -42,9 +51,9 @@ export function Hero() {
 
       {/* Ambient Glow Blob */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 z-1 h-[300px] w-[300px] sm:h-[600px] sm:w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-[80px] sm:blur-[120px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 z-1 h-[300px] w-[300px] sm:h-[600px] sm:w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-35 blur-[80px] sm:blur-[120px]"
         style={{
-          background: "radial-gradient(circle, rgba(245,158,11,0.2) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(var(--accent-rgb), 0.22) 0%, transparent 70%)",
         }}
       />
 
@@ -57,10 +66,10 @@ export function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="mb-6"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-amber-400 backdrop-blur-md">
+          <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.2em] text-accent backdrop-blur-md shadow-[0_0_24px_rgba(var(--accent-rgb),0.15)]">
             <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
             FULL-STACK · MOBILE · AI
           </span>
@@ -85,7 +94,7 @@ export function Hero() {
                   rotate: ((index % 2) * 2 - 1) * 8,
                   transition: { duration: 0.3 },
                 }}
-                className="inline-block text-4xl xs:text-5xl font-bold tracking-tight text-[#F0EEE6] sm:text-8xl md:text-9xl md:group-hover:[text-shadow:0_0_80px_rgba(245,158,11,0.4)]"
+                className="inline-block text-4xl xs:text-5xl font-bold tracking-tight text-[#F0EEE6] sm:text-8xl md:text-9xl md:group-hover:[text-shadow:0_0_80px_rgba(var(--accent-rgb),0.45)]"
               >
                 {char}
               </motion.span>
@@ -112,9 +121,9 @@ export function Hero() {
                   rotate: (((index + 1) % 2) * 2 - 1) * 8,
                   transition: { duration: 0.3 },
                 }}
-                className="inline-block text-4xl xs:text-5xl font-bold tracking-tight text-transparent sm:text-8xl md:text-9xl md:group-hover:[text-shadow:0_0_80px_rgba(245,158,11,0.4)]"
+                className="inline-block text-4xl xs:text-5xl font-bold tracking-tight text-transparent sm:text-8xl md:text-9xl md:group-hover:[text-shadow:0_0_80px_rgba(var(--accent-rgb),0.45)]"
                 style={{
-                  WebkitTextStroke: isMobile ? "1px rgba(245, 158, 11, 0.85)" : "2px rgba(245, 158, 11, 0.85)",
+                  WebkitTextStroke: isMobile ? "1px var(--accent)" : "2px var(--accent)",
                 }}
               >
                 {char}
@@ -142,14 +151,14 @@ export function Hero() {
         >
           <a
             href="#projects"
-            className="magnetic group relative overflow-hidden rounded-full border border-amber-500 bg-amber-500 px-6 sm:px-8 py-3.5 font-mono text-sm font-semibold uppercase tracking-widest text-[#050508] transition-all hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/25"
+            className="magnetic group relative overflow-hidden rounded-full border border-accent bg-accent px-6 sm:px-8 py-3.5 font-mono text-sm font-semibold uppercase tracking-widest text-[#050508] transition-all hover:brightness-110 hover:shadow-[0_12px_36px_rgba(var(--accent-rgb),0.32)]"
           >
             <span className="relative z-10">See My Work ↓</span>
           </a>
           <button
             type="button"
             onClick={() => setResumeOpen(true)}
-            className="magnetic inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 sm:px-8 py-3.5 font-mono text-sm font-semibold uppercase tracking-widest text-[#F0EEE6] backdrop-blur-sm transition-all hover:border-amber-500/50 hover:bg-white/10 hover:text-amber-400 cursor-pointer"
+            className="magnetic inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 sm:px-8 py-3.5 font-mono text-sm font-semibold uppercase tracking-widest text-[#F0EEE6] backdrop-blur-sm transition-all hover:border-accent/50 hover:bg-white/10 hover:text-accent cursor-pointer"
           >
             <Eye size={16} />
             Preview CV
@@ -178,7 +187,7 @@ export function Hero() {
               aria-label={label}
               whileHover={{ y: -4, scale: 1.08 }}
               whileTap={{ scale: 0.95 }}
-              className="magnetic flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-colors hover:border-amber-500/50 hover:text-amber-400"
+              className="magnetic flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-gray-400 transition-colors hover:border-accent/50 hover:text-accent hover:shadow-[0_0_20px_rgba(var(--accent-rgb),0.2)]"
             >
               <Icon size={18} />
             </motion.a>
@@ -192,7 +201,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.1 }}
-        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 text-gray-500 hover:text-amber-400 transition-colors"
+        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 text-gray-500 hover:text-accent transition-colors"
         aria-label="Scroll to about"
       >
         <motion.div
@@ -200,7 +209,7 @@ export function Hero() {
           transition={{ duration: 2, repeat: Infinity }}
           className="flex flex-col items-center gap-2"
         >
-          <span className="font-mono text-xs tracking-widest uppercase text-amber-500/70">Scroll</span>
+          <span className="font-mono text-xs tracking-widest uppercase text-accent/70">Scroll</span>
           <ArrowDown size={20} />
         </motion.div>
       </motion.a>

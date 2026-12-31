@@ -33,8 +33,7 @@ export const personal = {
   links: {
     resume: "https://drive.google.com/file/d/1F8vBAL5zuDsYxPB-ls7q31eFirNjepnd/view?usp=sharing",
     github: "https://github.com/hariprakash0804",
-    linkedin: "https://www.linkedin.com/in/hariprakashanbarasan",
-    linkedin: "https://www.linkedin.com/in/hariprakashanbarasan",
+    linkedin: "https://www.linkedin.com/in/hariprakashanbarasan"
   },
   avatar: "./HARIPRAKASH.png",
 };

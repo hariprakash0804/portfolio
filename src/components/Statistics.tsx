@@ -5,6 +5,7 @@ import { motion, useInView } from "framer-motion";
 import { Code, Award, Briefcase, Layers, FileText, Trophy } from "lucide-react";
 import { statistics } from "@/data/portfolio";
 import { fadeUp, staggerContainer } from "@/lib/motion";
+import { SpotlightCard } from "./ui/SpotlightCard";
 
 const iconMap: Record<string, typeof Code> = {
   "Projects Built": Code,
@@ -37,7 +38,7 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
   }, [isInView, target]);
 
   return (
-    <span ref={ref} className="font-mono text-4xl font-extrabold gradient-text-animated sm:text-5xl">
+    <span ref={ref} className="font-mono text-4xl font-extrabold tabular-nums gradient-text-animated sm:text-5xl">
       {count}{suffix}
     </span>
   );
@@ -60,15 +61,16 @@ export function Statistics() {
               key={stat.label}
               variants={fadeUp}
               whileHover={{ y: -6, scale: 1.02 }}
-              className="glow-card group flex flex-col items-center rounded-2xl border border-white/10 bg-[#0D0D14] p-8 text-center shadow-xl"
             >
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-500/10 text-amber-400 transition-colors group-hover:bg-amber-500/20">
-                <Icon size={24} />
-              </div>
-              <CountUp target={stat.numericValue} suffix={stat.suffix} />
-              <span className="mt-2 font-mono text-xs font-semibold uppercase tracking-wider text-gray-400">
-                {stat.label}
-              </span>
+              <SpotlightCard className="p-8 text-center">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent transition-all duration-300 group-hover:bg-accent/20 group-hover:scale-110">
+                  <Icon size={24} />
+                </div>
+                <CountUp target={stat.numericValue} suffix={stat.suffix} />
+                <span className="mt-2 block font-mono text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  {stat.label}
+                </span>
+              </SpotlightCard>
             </motion.div>
           );
         })}

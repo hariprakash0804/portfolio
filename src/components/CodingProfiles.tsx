@@ -45,25 +45,25 @@ export function CodingProfiles() {
                 whileTap={{ scale: 0.98 }}
                 className="glow-card group magnetic relative overflow-hidden rounded-2xl border border-white/10 bg-[#0D0D14] p-6 shadow-xl"
               >
-                {/* Amber top border strip */}
-                <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-amber-500 to-indigo-500" />
+                {/* Accent top border strip */}
+                <div className="absolute top-0 left-0 h-1 w-full bg-gradient-to-r from-accent to-accent-secondary" />
 
                 <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400 shadow-lg">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent shadow-lg transition-transform group-hover:scale-110">
                     <Icon size={24} />
                   </div>
                   <div className="flex-1">
-                    <div className="text-lg font-bold text-white group-hover:text-amber-400 transition-colors">
+                    <div className="text-lg font-bold text-white group-hover:text-accent transition-colors">
                       {profile.platform}
                     </div>
                     <div className="font-mono text-xs text-gray-400">@{profile.username}</div>
                     {profile.stats && (
-                      <div className="mt-1 font-mono text-xs text-amber-400">{profile.stats}</div>
+                      <div className="mt-1 font-mono text-xs text-accent">{profile.stats}</div>
                     )}
                   </div>
                   <ExternalLink
                     size={20}
-                    className="text-gray-500 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-amber-400"
+                    className="text-gray-500 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
                   />
                 </div>
               </motion.a>

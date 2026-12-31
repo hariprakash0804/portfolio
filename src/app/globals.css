@@ -8,6 +8,8 @@
   --accent-amber:   #F59E0B;
   --accent-indigo:  #818CF8;
   --accent-glow:    #FCD34D;
+  --accent-rgb:     245, 158, 11;
+  --accent-secondary-rgb: 129, 140, 248;
   --text-primary:   #F0EEE6;
   --text-muted:     #6B7280;
   --text-ghost:     #1F1F2E;
@@ -28,6 +30,7 @@
   --accent-amber: #06B6D4;
   --accent-glow: #67E8F9;
   --accent: #06B6D4;
+  --accent-rgb: 6, 182, 212;
   --border-glow: rgba(6, 182, 212, 0.3);
 }
 
@@ -35,6 +38,7 @@
   --accent-amber: #10B981;
   --accent-glow: #6EE7B7;
   --accent: #10B981;
+  --accent-rgb: 16, 185, 129;
   --border-glow: rgba(16, 185, 129, 0.3);
 }
 
@@ -42,6 +46,7 @@
   --accent-amber: #A855F7;
   --accent-glow: #C084FC;
   --accent: #A855F7;
+  --accent-rgb: 168, 85, 247;
   --border-glow: rgba(168, 85, 247, 0.3);
 }
 
@@ -86,12 +91,13 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: hidden;
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(6, 182, 212, 0.08), transparent),
-    radial-gradient(ellipse 60% 40% at 85% 20%, rgba(139, 92, 246, 0.06), transparent);
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(var(--accent-rgb), 0.09), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 20%, rgba(var(--accent-secondary-rgb), 0.07), transparent),
+    radial-gradient(ellipse 50% 40% at 15% 75%, rgba(var(--accent-rgb), 0.04), transparent);
 }
 
 ::selection {
-  background: rgba(245, 158, 11, 0.3);
+  background: rgba(var(--accent-rgb), 0.3);
   color: var(--text-primary);
 }
 
@@ -133,18 +139,18 @@ body {
 
 @keyframes pulse-glow {
   0%, 100% {
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.2),
-                0 0 24px rgba(245, 158, 11, 0.1);
+    box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.25),
+                0 0 24px rgba(var(--accent-rgb), 0.12);
   }
   50% {
-    box-shadow: 0 0 16px rgba(245, 158, 11, 0.4),
-                0 0 48px rgba(245, 158, 11, 0.2);
+    box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.5),
+                0 0 48px rgba(var(--accent-rgb), 0.24);
   }
 }
 
 @keyframes pulse-glow-featured {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
-  50%      { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.45); }
+  50%      { box-shadow: 0 0 0 8px rgba(var(--accent-rgb), 0); }
 }
 
 @keyframes gradient-shift {
@@ -270,19 +276,19 @@ body {
     rgba(10, 10, 18, 0.94) 100%
   );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 10px 30px -15px rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 12px 32px -15px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
 .glow-card:hover {
-  border-color: rgba(6, 182, 212, 0.35);
+  border-color: rgba(var(--accent-rgb), 0.38);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 28px rgba(6, 182, 212, 0.12),
-    0 16px 40px -12px rgba(0, 0, 0, 0.65);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 0 32px rgba(var(--accent-rgb), 0.14),
+    0 18px 42px -12px rgba(0, 0, 0, 0.7);
 }
 
 /* Shine overlay on hover */
@@ -291,12 +297,12 @@ body {
   position: absolute;
   top: 0;
   left: -100%;
-  width: 50%;
+  width: 55%;
   height: 100%;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(245, 158, 11, 0.04),
+    rgba(var(--accent-rgb), 0.06),
     transparent
   );
   transition: none;
@@ -363,9 +369,9 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(6, 182, 212, 0.25),
-    rgba(139, 92, 246, 0.35),
-    rgba(6, 182, 212, 0.25),
+    rgba(var(--accent-rgb), 0.28),
+    rgba(var(--accent-secondary-rgb), 0.38),
+    rgba(var(--accent-rgb), 0.28),
     transparent
   );
   margin: 0 auto;
@@ -377,12 +383,23 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 2px;
   transform: translate(-50%, -50%) rotate(45deg);
   background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
-  box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.7);
+}
+
+/* Edge-fade mask for horizontal marquees */
+.mask-gradient {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* Theme-aware accent utility helpers */
+.accent-glow-shadow {
+  box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.22);
 }
 
 /* Subtle dot-grid surface texture */

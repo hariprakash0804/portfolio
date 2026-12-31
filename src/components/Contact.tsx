@@ -110,16 +110,16 @@ export function Contact() {
       {/* Aurora Horizon Background Orbs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div
-          className="absolute -bottom-48 left-10 h-[300px] w-[400px] sm:h-[500px] sm:w-[800px] rounded-full opacity-30 blur-[100px]"
+          className="absolute -bottom-48 left-10 h-[300px] w-[400px] sm:h-[500px] sm:w-[800px] rounded-full opacity-35 blur-[100px]"
           style={{
-            background: "radial-gradient(ellipse, rgba(245,158,11,0.12) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(var(--accent-rgb), 0.14) 0%, transparent 70%)",
             animation: "aurora-drift-1 12s ease-in-out infinite alternate",
           }}
         />
         <div
           className="absolute -bottom-36 right-5 h-[250px] w-[350px] sm:h-[400px] sm:w-[600px] rounded-full opacity-25 blur-[120px]"
           style={{
-            background: "radial-gradient(ellipse, rgba(129,140,248,0.1) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse, rgba(var(--accent-secondary-rgb), 0.12) 0%, transparent 70%)",
             animation: "aurora-drift-2 16s ease-in-out infinite alternate",
           }}
         />
@@ -151,9 +151,9 @@ export function Contact() {
           <h3 className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-7xl">
             <span className="text-[#F0EEE6]">Let&apos;s Build Something </span>
             <span
-              className="inline-block text-transparent group-hover:text-amber-400 transition-colors duration-500"
+              className="inline-block text-transparent group-hover:text-accent transition-colors duration-500"
               style={{
-                WebkitTextStroke: "2px rgba(245, 158, 11, 0.9)",
+                WebkitTextStroke: "2px var(--accent)",
               }}
             >
               {extraordinary}
@@ -172,8 +172,8 @@ export function Contact() {
           </span>
 
           {localTime && (
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-amber-300 backdrop-blur-md">
-              <Clock size={14} className="text-amber-400" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-mono text-xs uppercase tracking-widest text-accent backdrop-blur-md">
+              <Clock size={14} className="text-accent" />
               <span>Salem Local Time: {localTime} IST</span>
             </span>
           )}
@@ -193,20 +193,20 @@ export function Contact() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={copyEmail}
-              className="glow-card cursor-pointer group flex items-center justify-between rounded-2xl border border-amber-500/30 bg-[#0D0D14] p-6 shadow-xl"
+              className="glow-card cursor-pointer group flex items-center justify-between rounded-2xl border border-accent/30 bg-[#0D0D14] p-6 shadow-xl"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <Mail size={22} />
                 </div>
                 <div>
                   <div className="font-mono text-xs text-gray-400 uppercase">Click to Copy Email</div>
-                  <div className="text-base font-bold text-white group-hover:text-amber-400 transition-colors">
+                  <div className="text-base font-bold text-white group-hover:text-accent transition-colors">
                     {personal.email}
                   </div>
                 </div>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-400 group-hover:border-amber-500 group-hover:text-amber-400 transition-colors">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-400 group-hover:border-accent group-hover:text-accent transition-colors">
                 {copiedEmail ? <Check size={18} className="text-emerald-400" /> : <Copy size={18} />}
               </div>
             </motion.div>
@@ -219,17 +219,17 @@ export function Contact() {
               className="glow-card cursor-pointer group flex items-center justify-between rounded-2xl border border-white/10 bg-[#0D0D14] p-6 shadow-xl"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <Phone size={22} />
                 </div>
                 <div>
                   <div className="font-mono text-xs text-gray-400 uppercase">Click to Copy Phone</div>
-                  <div className="text-base font-bold text-white group-hover:text-amber-400 transition-colors">
+                  <div className="text-base font-bold text-white group-hover:text-accent transition-colors">
                     {personal.phone}
                   </div>
                 </div>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-400 group-hover:border-amber-500 group-hover:text-amber-400 transition-colors">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-gray-400 group-hover:border-accent group-hover:text-accent transition-colors">
                 {copiedPhone ? <Check size={18} className="text-emerald-400" /> : <Copy size={18} />}
               </div>
             </motion.div>
@@ -239,7 +239,7 @@ export function Contact() {
               whileHover={{ x: 6 }}
               className="glow-card flex items-center gap-4 rounded-xl border border-white/10 bg-[#0D0D14] p-5"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-400">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent">
                 <MapPin size={20} />
               </div>
               <div>
@@ -261,11 +261,11 @@ export function Contact() {
                     aria-label={label}
                     whileHover={{ y: -4, scale: 1.1 }}
                     whileTap={{ scale: 0.95 }}
-                    className="magnetic group relative flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#0D0D14] text-gray-400 transition-colors hover:border-amber-500 hover:text-amber-400"
+                    className="magnetic group relative flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#0D0D14] text-gray-400 transition-colors hover:border-accent hover:text-accent"
                   >
                     <Icon size={20} />
                     {/* Tooltip */}
-                    <span className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-md border border-amber-500/30 bg-[#0D0D14] px-2.5 py-1 font-mono text-[10px] text-amber-400 opacity-0 transition-opacity group-hover:opacity-100 shadow-md">
+                    <span className="absolute -top-9 left-1/2 -translate-x-1/2 rounded-md border border-accent/30 bg-[#0D0D14] px-2.5 py-1 font-mono text-[10px] text-accent opacity-0 transition-opacity group-hover:opacity-100 shadow-md">
                       {label}
                     </span>
                   </motion.a>
@@ -309,7 +309,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, name: e.target.value })
                   }
-                  className="w-full rounded-xl border border-white/10 bg-[#050508] px-4 py-3 text-white outline-none transition-all focus:border-amber-500 focus:shadow-[0_0_0_3px_rgba(245,158,11,0.15)]"
+                  className="w-full rounded-xl border border-white/10 bg-[#050508] px-4 py-3 text-white outline-none transition-all focus:border-accent focus:shadow-[0_0_0_3px_rgba(var(--accent-rgb),0.15)]"
                   placeholder="Your name"
                 />
               </div>
@@ -327,7 +327,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, email: e.target.value })
                   }
-                  className="w-full rounded-xl border border-white/10 bg-[#050508] px-4 py-3 text-white outline-none transition-all focus:border-amber-500 focus:shadow-[0_0_0_3px_rgba(245,158,11,0.15)]"
+                  className="w-full rounded-xl border border-white/10 bg-[#050508] px-4 py-3 text-white outline-none transition-all focus:border-accent focus:shadow-[0_0_0_3px_rgba(var(--accent-rgb),0.15)]"
                   placeholder="your@email.com"
                 />
               </div>
@@ -347,7 +347,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, message: e.target.value })
                   }
-                  className="w-full resize-none rounded-xl border border-white/10 bg-[#050508] px-4 py-3 text-white outline-none transition-all focus:border-amber-500 focus:shadow-[0_0_0_3px_rgba(245,158,11,0.15)]"
+                  className="w-full resize-none rounded-xl border border-white/10 bg-[#050508] px-4 py-3 text-white outline-none transition-all focus:border-accent focus:shadow-[0_0_0_3px_rgba(var(--accent-rgb),0.15)]"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -355,7 +355,7 @@ export function Contact() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="magnetic flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-4 font-mono text-xs font-bold uppercase tracking-widest text-[#050508] transition-shadow hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/25 cursor-pointer"
+                className="magnetic flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-4 font-mono text-xs font-bold uppercase tracking-widest text-[#050508] transition-all hover:brightness-110 hover:shadow-[0_12px_36px_rgba(var(--accent-rgb),0.3)] cursor-pointer"
               >
                 <AnimatePresence mode="wait">
                   {submitted ? (

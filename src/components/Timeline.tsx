@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 
 const typeConfig: Record<string, { color: string; bg: string; label: string }> = {
   education: { color: "text-indigo-400", bg: "bg-indigo-400", label: "🎓" },
-  work: { color: "text-amber-400", bg: "bg-amber-400", label: "💼" },
-  achievement: { color: "text-amber-400", bg: "bg-amber-400", label: "🏆" },
+  work: { color: "text-accent", bg: "bg-accent", label: "💼" },
+  achievement: { color: "text-accent", bg: "bg-accent", label: "🏆" },
   certification: { color: "text-indigo-400", bg: "bg-indigo-400", label: "📜" },
-  paper: { color: "text-amber-400", bg: "bg-amber-400", label: "📄" },
+  paper: { color: "text-accent", bg: "bg-accent", label: "📄" },
 };
 
 const filterTabs = [
@@ -54,12 +54,19 @@ export function Timeline() {
               type="button"
               onClick={() => setActiveFilter(tab.id)}
               className={cn(
-                "rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer magnetic",
+                "relative rounded-full px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer magnetic",
                 activeFilter === tab.id
-                  ? "bg-amber-500 text-[#050508] shadow-lg shadow-amber-500/25"
-                  : "border border-white/10 bg-white/5 text-gray-400 hover:border-amber-500/50 hover:text-white"
+                  ? "text-[#050508]"
+                  : "border border-white/10 bg-white/5 text-gray-400 hover:border-accent/50 hover:text-white"
               )}
             >
+              {activeFilter === tab.id && (
+                <motion.span
+                  layoutId="timeline-filter-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-accent to-accent-secondary shadow-[0_0_20px_rgba(var(--accent-rgb),0.35)]"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
               {tab.label}
             </button>
           ))}
@@ -72,7 +79,7 @@ export function Timeline() {
             whileInView={{ scaleY: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-0 left-6 h-full w-[2px] origin-top bg-gradient-to-b from-amber-500 via-indigo-500 to-amber-500/20 md:left-1/2 md:-translate-x-px"
+            className="absolute top-0 left-6 h-full w-[2px] origin-top bg-gradient-to-b from-accent via-accent-secondary to-accent/20 md:left-1/2 md:-translate-x-px"
           />
 
           <AnimatePresence mode="popLayout">

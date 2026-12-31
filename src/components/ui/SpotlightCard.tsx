@@ -26,10 +26,13 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
       ref={cardRef}
       onMouseMove={handleMouseMove}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-br from-[#10101c]/90 to-[#0a0a12]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_-16px_rgba(0,0,0,0.7)] backdrop-blur-md transition-all duration-300 hover:border-accent/30 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_28px_rgba(6,182,212,0.12)]",
+        "group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-[#11111e]/90 to-[#090911]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_12px_32px_-16px_rgba(0,0,0,0.75)] backdrop-blur-md transition-all duration-300 hover:border-accent/40 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_0_32px_rgba(var(--accent-rgb),0.14)]",
         className
       )}
     >
+      {/* Subtle top specular hairline */}
+      <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-60 transition-opacity duration-300 group-hover:via-accent/50 group-hover:opacity-100" />
+
       {/* Spotlight glow effect */}
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -37,7 +40,7 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
           background: useMotionTemplate`
             radial-gradient(
               320px circle at ${mouseX}px ${mouseY}px,
-              rgba(6, 182, 212, 0.14),
+              rgba(var(--accent-rgb), 0.14),
               transparent 75%
             )
           `,
@@ -50,9 +53,9 @@ export function SpotlightCard({ children, className }: SpotlightCardProps) {
         style={{
           background: useMotionTemplate`
             radial-gradient(
-              180px circle at ${mouseX}px ${mouseY}px,
-              rgba(139, 92, 246, 0.55),
-              rgba(6, 182, 212, 0.35),
+              190px circle at ${mouseX}px ${mouseY}px,
+              rgba(var(--accent-rgb), 0.6),
+              rgba(var(--accent-secondary-rgb), 0.4),
               transparent 70%
             )
           `,
