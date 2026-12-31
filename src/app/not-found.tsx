@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { ArrowLeft, Home } from "lucide-react";
 import { AnimatedBackground } from "@/components/AnimatedBackground";
 
