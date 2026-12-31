@@ -37,15 +37,19 @@ export function Certifications() {
                   style={{ animation: "shimmer 2s infinite" }} />
               </div>
 
-              <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 transition-all group-hover:scale-110">
+              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-500/10 text-amber-400 shadow-[0_0_16px_rgba(245,158,11,0.12)] transition-all group-hover:scale-110 group-hover:border-amber-400/40">
                 <Award size={20} />
               </div>
-              <div className="relative">
-                <div className="text-sm font-medium text-foreground">
+              <div className="relative flex-1">
+                <div className="text-sm font-semibold text-foreground leading-snug">
                   {cert.title}
                 </div>
-                <div className="mt-1 text-xs text-muted">{cert.issuer}</div>
-                <div className="mt-1 inline-block rounded-full bg-accent/10 px-2 py-0.5 text-xs text-accent font-medium">{cert.year}</div>
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs text-muted">{cert.issuer}</span>
+                  <span className="inline-block rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                    {cert.year}
+                  </span>
+                </div>
               </div>
             </motion.div>
           ))}

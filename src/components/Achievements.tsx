@@ -56,16 +56,18 @@ export function Achievements() {
                 </div>
 
                 <div className="relative flex gap-4">
-                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${colors}`}>
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/10 ${colors}`}>
                     <Icon size={22} />
                   </div>
-                  <div>
-                    <h3 className="text-base font-semibold text-foreground">{ach.title}</h3>
-                    <p className="mt-0.5 text-sm text-accent">{ach.event}</p>
-                    <p className="mt-2 text-sm text-muted">{ach.description}</p>
-                    <span className="mt-3 inline-block rounded-full bg-white/5 px-3 py-0.5 text-xs text-muted">
-                      {ach.year}
-                    </span>
+                  <div className="flex-1">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <h3 className="text-base font-semibold text-foreground">{ach.title}</h3>
+                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-muted">
+                        {ach.year}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-sm font-medium text-accent">{ach.event}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{ach.description}</p>
                   </div>
                 </div>
               </motion.div>
@@ -89,12 +91,14 @@ export function Achievements() {
             {responsibilities.map((r) => (
               <motion.div
                 key={r.role}
-                whileHover={{ y: -3 }}
+                whileHover={{ y: -4 }}
                 className="glow-card rounded-xl p-5 text-center"
               >
                 <div className="text-base font-semibold text-accent">{r.role}</div>
-                <div className="mt-1 text-sm text-foreground">{r.organization}</div>
-                <div className="mt-2 text-xs text-muted">{r.period}</div>
+                <div className="mt-1 text-sm font-medium text-foreground">{r.organization}</div>
+                <div className="mt-2.5 inline-block rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-muted">
+                  {r.period}
+                </div>
               </motion.div>
             ))}
           </div>
@@ -119,13 +123,15 @@ export function Achievements() {
                 whileHover={{ y: -3 }}
                 className="glow-card flex items-start gap-4 rounded-xl p-5"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-400">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-400">
                   <Mic size={18} />
                 </div>
-                <div>
-                  <div className="text-sm font-semibold text-foreground">{p.title}</div>
+                <div className="flex-1">
+                  <div className="text-sm font-semibold text-foreground leading-snug">{p.title}</div>
                   <div className="mt-1 text-xs text-muted">{p.venue}</div>
-                  <div className="mt-1 text-xs text-accent">{p.year}</div>
+                  <div className="mt-2 inline-block rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 font-mono text-[11px] text-accent">
+                    {p.year}
+                  </div>
                 </div>
               </motion.div>
             ))}

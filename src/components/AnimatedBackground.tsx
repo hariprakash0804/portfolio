@@ -5,6 +5,15 @@ import { motion } from "framer-motion";
 export function AnimatedBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      {/* Subtle architectural grid with radial mask */}
+      <div
+        className="bg-grid-pattern absolute inset-0 opacity-60"
+        style={{
+          maskImage: "radial-gradient(ellipse 75% 60% at 50% 30%, black 20%, transparent 100%)",
+          WebkitMaskImage: "radial-gradient(ellipse 75% 60% at 50% 30%, black 20%, transparent 100%)",
+        }}
+      />
+
       {/* Floating aurora blobs */}
       <motion.div
         animate={{

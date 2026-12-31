@@ -6,7 +6,6 @@ import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./icons/SocialIcons";
 import { projects } from "@/data/portfolio";
 import { SectionHeading } from "./ui/SectionHeading";
-import { fadeUp, staggerContainer } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { SpotlightCard } from "./ui/SpotlightCard";
 
@@ -43,12 +42,19 @@ export function Projects() {
               type="button"
               onClick={() => setActiveFilter(filter)}
               className={cn(
-                "rounded-full px-4 py-2 text-sm font-medium transition-all",
+                "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
                 activeFilter === filter
-                  ? "bg-accent text-white shadow-lg shadow-accent/25"
-                  : "border border-white/10 text-muted hover:border-white/20 hover:text-foreground",
+                  ? "text-white"
+                  : "border border-white/10 bg-white/[0.02] text-muted hover:border-white/20 hover:text-foreground",
               )}
             >
+              {activeFilter === filter && (
+                <motion.span
+                  layoutId="project-filter-pill"
+                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-accent to-accent-secondary shadow-[0_0_20px_rgba(6,182,212,0.3)]"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
               {filter}
             </button>
           ))}
@@ -116,27 +122,28 @@ export function Projects() {
                       </div>
                     </motion.div>
 
-                    <span className="absolute top-4 left-4 rounded-full bg-black/30 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                    <span className="absolute top-4 left-4 rounded-full border border-white/15 bg-black/50 px-3 py-1 text-xs font-medium text-white backdrop-blur-md">
                       {project.category}
                     </span>
                     {project.featured && (
-                      <span className="absolute top-4 right-4 rounded-full bg-accent/80 px-3 py-1 text-xs font-medium text-white">
+                      <span className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-gradient-to-r from-accent/90 to-accent-secondary/90 px-3 py-1 text-xs font-semibold text-white shadow-[0_0_15px_rgba(6,182,212,0.4)] backdrop-blur-md">
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
                         Featured
                       </span>
                     )}
                   </div>
 
                   <div className="p-6">
-                    <div className="flex items-start justify-between">
+                    <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-lg font-semibold text-foreground">
+                        <h3 className="text-lg font-semibold text-foreground transition-colors group-hover:text-white">
                           {project.title}
                         </h3>
-                        <p className="mt-1 text-sm text-accent">{project.tagline}</p>
+                        <p className="mt-1 text-sm font-medium text-accent">{project.tagline}</p>
                       </div>
                       <ArrowUpRight
                         size={20}
-                        className="text-muted transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
+                        className="shrink-0 text-muted transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
                       />
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-muted line-clamp-3">
@@ -146,11 +153,31 @@ export function Projects() {
                       {project.tech.map((t) => (
                         <span
                           key={t}
-                          className="rounded-md bg-accent/10 px-2.5 py-1 text-xs text-accent font-medium"
+                          className="rounded-md border border-accent/20 bg-accent/[0.08] px-2.5 py-1 text-xs font-medium text-accent"
                         >
                           {t}
                         </span>
                       ))}
+                    </div>
+                    <div className="mt-5 flex items-center gap-4 border-t border-white/[0.06] pt-4 text-xs font-medium">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                      >
+                        <ExternalLink size={14} />
+                        Live Demo
+                      </a>
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+                      >
+                        <GithubIcon size={14} />
+                        Source Code
+                      </a>
                     </div>
                   </div>
                 </SpotlightCard>

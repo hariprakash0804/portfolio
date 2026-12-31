@@ -60,11 +60,11 @@ export function Timeline() {
                     whileHover={{ y: -3 }}
                     className="glow-card rounded-xl p-5"
                   >
-                    <div className={`flex items-center gap-2 text-xs font-mono ${config.color} ${isRight ? "md:justify-end" : ""}`}>
+                    <div className={`inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-xs font-mono ${config.color} ${isRight ? "md:ml-auto" : ""}`}>
                       <span>{config.label}</span>
                       {event.date}
                     </div>
-                    <h3 className="mt-2 text-base font-semibold text-foreground">{event.title}</h3>
+                    <h3 className="mt-2.5 text-base font-semibold text-foreground">{event.title}</h3>
                     <p className="mt-1 text-sm text-muted">{event.subtitle}</p>
                   </motion.div>
                 </div>

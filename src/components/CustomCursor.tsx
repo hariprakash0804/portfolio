@@ -1,11 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+
+const emptySubscribe = () => () => {};
 
 export function CustomCursor() {
   const [hovered, setHovered] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   const [isMobile, setIsMobile] = useState(true);
 
@@ -24,7 +30,6 @@ export function CustomCursor() {
     };
 
     checkDevice();
-    setMounted(true);
     window.addEventListener("resize", checkDevice);
 
     const moveCursor = (e: MouseEvent) => {

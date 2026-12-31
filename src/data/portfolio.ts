@@ -8,31 +8,32 @@ export const personal = {
     display: "HARIPRAKASH A",
     short: "HA",
   },
-  primaryRole: "Full Stack Developer",
+  primaryRole: "Full Stack & AI Engineer",
   roleVariants: [
+    "Full Stack Developer",
     "Backend Developer",
+    "AI Application Developer",
     "Frontend Developer",
-    "AI Developer",
   ],
   tagline:
-    "I build things that live at the edge of what's possible.",
+    "Building production-minded full-stack products with practical AI capabilities.",
   bio: {
     short:
-      "Passionate developer crafting elegant digital experiences. I turn complex problems into simple, beautiful solutions.",
+      "Full Stack Developer focused on building reliable web applications, scalable backend services, and AI-powered product experiences.",
     long:
-      "With a deep love for clean code and thoughtful design, I specialize in building full-stack applications that feel as good as they look. From pixel-perfect interfaces to scalable backend systems, I bring ideas to life with precision and creativity. Always learning, always building.",
+      "I build end-to-end applications across frontend, backend, databases, and AI integrations. My recent work includes SkillForge AI, an AI-assisted technical assessment platform, and PetShop 2.0, a multi-vendor pet commerce platform. I care about clean architecture, secure authentication, backend-authoritative business logic, testing, and turning complex requirements into usable products.",
   },
   objective:
-    "To be a motivated and detail-oriented engineer with a strong foundation in all aspects of a problem and to find a better solution.",
+    "To contribute as a Full Stack or AI Engineer by designing, building, testing, and improving reliable software products.",
   location: "Tamil Nadu, India",
-  address: "15, Kalaignar Nagar, 6th Street, Karungalpatty, Salem, TN 636006",
+  address: "Salem, Tamil Nadu",
   availability: "Open to work",
   email: "hariprakashanbarasan@gmail.com",
   phone: "+91 9361326233",
   links: {
-    resume: "https://drive.google.com/file/d/1T09Hg_cIUDFJqzd46WeuK-X46eoSoJVL/view?usp=sharing",
+    resume: "https://drive.google.com/file/d/1F8vBAL5zuDsYxPB-ls7q31eFirNjepnd/view?usp=sharing",
     github: "https://github.com/hariprakash0804",
-    linkedin: "https://www.linkedin.com/in/hariprakash-a-55bab6261",
+    linkedin: "https://www.linkedin.com/in/hariprakashanbarasan",
   },
   avatar: "/profile.png",
 };
@@ -44,12 +45,12 @@ export const personal = {
 export type Stat = { label: string; value: string; numericValue: number; suffix: string };
 
 export const statistics: Stat[] = [
-  { label: "Projects Built", value: "4+", numericValue: 4, suffix: "+" },
-  { label: "Certifications", value: "7+", numericValue: 7, suffix: "+" },
+  { label: "Projects Built", value: "6", numericValue: 6, suffix: "" },
+  { label: "Certifications", value: "7", numericValue: 7, suffix: "" },
   { label: "Internships", value: "2", numericValue: 2, suffix: "" },
-  { label: "Technologies", value: "15+", numericValue: 15, suffix: "+" },
-  { label: "Papers Presented", value: "2", numericValue: 2, suffix: "" },
-  { label: "Awards", value: "3+", numericValue: 3, suffix: "+" },
+  { label: "Technologies", value: "25+", numericValue: 25, suffix: "+" },
+  { label: "Papers Presented", value: "3", numericValue: 3, suffix: "" },
+  { label: "Awards & Recognition", value: "3", numericValue: 3, suffix: "" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -69,31 +70,45 @@ export const skills: SkillCategory[] = [
     skills: [
       { name: "React", level: 90 },
       { name: "Next.js", level: 88 },
+      { name: "TypeScript", level: 85 },
       { name: "JavaScript", level: 92 },
-      { name: "TypeScript", level: 80 },
       { name: "HTML5", level: 95 },
       { name: "CSS3", level: 92 },
       { name: "Tailwind CSS", level: 92 },
-      { name: "Bootstrap", level: 85 },
     ],
   },
   {
     category: "Backend",
     skills: [
-      { name: "Node.js", level: 85 },
-      { name: "Express.js", level: 84 },
-      { name: "MySQL", level: 82 },
+      { name: "Node.js", level: 88 },
+      { name: "Express.js", level: 88 },
+      { name: "NestJS", level: 82 },
       { name: "Python", level: 82 },
-      { name: "Java", level: 85 },
-      { name: "C", level: 84 },
+      { name: "FastAPI", level: 78 },
+      { name: "REST APIs", level: 88 },
+      { name: "GraphQL", level: 82 },
     ],
   },
   {
-    category: "Cloud & DevOps",
+    category: "Databases & Infrastructure",
     skills: [
-      { name: "Google Cloud", level: 78 },
-      { name: "REST APIs", level: 86 },
-      { name: "JWT Authentication", level: 82 },
+      { name: "PostgreSQL", level: 86 },
+      { name: "MongoDB", level: 84 },
+      { name: "Prisma ORM", level: 86 },
+      { name: "Redis", level: 78 },
+      { name: "Docker", level: 75 },
+      { name: "CI/CD", level: 72 },
+    ],
+  },
+  {
+    category: "AI & Integration",
+    skills: [
+      { name: "LLM Integration", level: 84 },
+      { name: "RAG", level: 82 },
+      { name: "OpenRouter", level: 82 },
+      { name: "Gemini API", level: 80 },
+      { name: "FAISS", level: 76 },
+      { name: "Zod Validation", level: 82 },
     ],
   },
   {
@@ -104,24 +119,14 @@ export const skills: SkillCategory[] = [
     ],
   },
   {
-    category: "IoT & Embedded",
-    skills: [
-      { name: "ESP32", level: 82 },
-      { name: "Arduino", level: 88 },
-      { name: "IoT", level: 86 },
-      { name: "Sensor Integration", level: 84 },
-      { name: "Embedded C", level: 80 },
-      { name: "KiCad", level: 75 },
-    ],
-  },
-  {
     category: "Tools",
     skills: [
+      { name: "Git & GitHub", level: 90 },
       { name: "VS Code", level: 96 },
+      { name: "Antigravity", level: 85 },
       { name: "Postman", level: 85 },
       { name: "Vercel", level: 82 },
-      { name: "Netlify", level: 85 },
-      { name: "Antigravity", level: 85 },
+      { name: "Render", level: 78 },
     ],
   },
 ];
@@ -138,21 +143,28 @@ export const techStack: TechItem[] = [
   { name: "TypeScript", category: "Frontend" },
   { name: "JavaScript", category: "Frontend" },
   { name: "Tailwind CSS", category: "Frontend" },
-  { name: "HTML", category: "Frontend" },
-  { name: "CSS", category: "Frontend" },
-  { name: "Three.js", category: "Frontend" },
   { name: "Node.js", category: "Backend" },
   { name: "Express.js", category: "Backend" },
+  { name: "NestJS", category: "Backend" },
   { name: "Python", category: "Backend" },
-  { name: "Java", category: "Languages" },
-  { name: "C", category: "Languages" },
-  { name: "MySQL", category: "Database" },
+  { name: "FastAPI", category: "Backend" },
+  { name: "GraphQL", category: "API" },
+  { name: "REST APIs", category: "API" },
+  { name: "PostgreSQL", category: "Database" },
+  { name: "MongoDB", category: "Database" },
+  { name: "Prisma", category: "Database" },
+  { name: "Sequelize", category: "Database" },
+  { name: "Zustand", category: "Frontend" },
   { name: "Redis", category: "Database" },
-  { name: "FAISS", category: "AI/ML" },
+  { name: "Gemini", category: "AI/ML" },
   { name: "OpenRouter", category: "AI/ML" },
-  { name: "VS Code", category: "Tools" },
-  { name: "Antigravity", category: "Tools" },
+  { name: "FAISS", category: "AI/ML" },
+  { name: "Docker", category: "DevOps" },
+  { name: "GitHub", category: "Tools" },
   { name: "Postman", category: "Tools" },
+  { name: "Vercel", category: "Tools" },
+  { name: "Render", category: "Tools" },
+  { name: "Antigravity", category: "Tools" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -173,65 +185,101 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-    {
-      title: "Digital Canteen",
-      tagline: "Streamlining campus food ordering with a modern web platform",
-      description:
-        "A full-stack web application designed to simplify food ordering and takeaway management within a college campus. The system provides dedicated interfaces for students, shop owners, and administrators, enabling efficient order management, secure user access, and an improved dining experience.",
-      tech: ["React", "Tailwind CSS", "MongoDB"],
-      liveUrl: "https://canten.netlify.app",
-      githubUrl: "https://github.com/hariprakash0804/Digital-Canteen",
-      color: "#0D1F3C",
-      category: "Web Application",
-      featured: true,
-      imageUrl: "/canteen_preview.png",
-    },
-    {
-      title: "Tic-Tac-Toe Game",
-      tagline: "A classic strategy game built with modern web technologies",
-      description:
-        "An interactive browser-based Tic-Tac-Toe game developed using HTML, CSS, and JavaScript. The project demonstrates core JavaScript concepts including game logic, DOM manipulation, user interaction, and responsive interface design while providing an engaging user experience.",
-      tech: ["HTML", "CSS", "JavaScript"],
-      liveUrl: "https://tictactoeprojecthari.netlify.app",
-      githubUrl: "https://github.com/hariprakash0804/tictactoe",
-      color: "#1A0A2E",
-      category: "Frontend",
-      featured: true,
-      imageUrl: "/tictactoe_preview.png",
-    },
-    {
-      title: "Heaven Match",
-      tagline: "A modern matchmaking platform focused on meaningful connections",
-      description:
-        "A full-stack matchmaking web application designed to help users discover compatible matches through an intuitive and responsive interface. The project emphasizes seamless user experience, secure authentication, and efficient profile management while demonstrating end-to-end web application development.",
-      tech: [
-        "React",
-        "Tailwind CSS",
-        "Node.js",
-        "Express.js",
-        "MySQL"
-      ],
-      liveUrl: "https://heaven-match.vercel.app/",
-      githubUrl: "https://github.com/hariprakash0804/Heaven-Match",
-      color: "#6B2148",
-      category: "Full Stack",
-      featured: true,
-      imageUrl: "/heaven_match_preview.png",
-    },
-    {
-      title: "LegalBuddy AI",
-      tagline: "An AI-driven conversational platform enhancing public legal literacy through context-aware judicial guidance.",
-      description:
-        "Developed an end-to-end conversational AI platform to address the legal access gap by providing context-aware, multilingual guidance grounded in official Indian statutes. Built a robust Retrieval-Augmented Generation (RAG) pipeline utilizing dense vector search to accurately retrieve and process legislative text from government portals. Served as the lead developer managing full-stack implementation, database caching, secure authorization, and responsive dashboard design.",
-      tech: ["React", "Node.js", "Express.js", "MySQL", "OpenRouter", "FAISS"],
-      liveUrl: "https://legalbuddy-frontend-eta.vercel.app/chat",
-      githubUrl: "https://github.com/Hariprakash-A/legalbuddy-backend",
-      color: "#0D1F3C",
-      category: "AI & Web App",
-      featured: true,
-      imageUrl: "/legalbuddy_preview.png",
-    },
-  ];
+  {
+    title: "SkillForge AI",
+    tagline: "AI-powered technical assessment and evaluation platform",
+    description:
+      "Built an end-to-end platform for organizations to create and manage technical assessments, invite candidates, deliver assessment attempts, and review performance. Implemented authentication and role-based access control, assessment and question-bank workflows, candidate assessment delivery, AI-assisted question and assessment generation, performance analysis, analytics, and platform administration. Added validated LLM provider integration with quota checks, retries, structured JSON output validation, and a deterministic mock provider for development and testing. Hardened the platform with security controls and automated tests.",
+    tech: [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "LLM Integration",
+      "Zod",
+      "Recharts",
+    ],
+    liveUrl: "https://skillforge-ai-omega-eight.vercel.app",
+    githubUrl: "https://github.com/hariprakash0804/skillforge-ai",
+    color: "#243B64",
+    category: "Full Stack & AI",
+    featured: true,
+  },
+  {
+    title: "PetShop 2.0",
+    tagline: "A multi-vendor pet commerce platform with dedicated live-pet workflows",
+    description:
+      "Rebuilt a pet commerce platform as a TypeScript monorepo with a React storefront and an Express/Apollo GraphQL API. Implemented a normalized PostgreSQL data model, Prisma, authentication and token rotation, product catalogue and inventory management, search and filtering, persistent cart and wishlist, checkout, backend-authoritative pricing, coupons, shipping calculations, COD payment transitions, seller onboarding, and permission-gated administration. Separated live-animal listings from ordinary shippable products and added configurable welfare and compliance validation.",
+    tech: [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "GraphQL",
+      "PostgreSQL",
+      "Prisma",
+      "Tailwind CSS",
+    ],
+    liveUrl: "https://petshop-puce-three.vercel.app",
+    githubUrl: "https://github.com/hariprakash0804/petshop",
+    color: "#23624D",
+    category: "Full Stack & Marketplace",
+    featured: true,
+  },
+  {
+    title: "LegalBuddy AI",
+    tagline: "Context-aware AI assistance for public legal literacy",
+    description:
+      "Developed a conversational AI platform designed to make Indian legal information more accessible. Built a retrieval-augmented generation workflow using dense vector search to retrieve relevant legislative content, with full-stack implementation, database caching, secure authorization, and a responsive user interface.",
+    tech: ["React", "Node.js", "Express.js", "MySQL", "OpenRouter", "FAISS"],
+    liveUrl: "https://legalbuddy-frontend-eta.vercel.app/chat",
+    githubUrl: "https://github.com/Hariprakash-A/legalbuddy-backend",
+    color: "#0D1F3C",
+    category: "AI & Web App",
+    featured: true,
+    imageUrl: "/legalbuddy_preview.png",
+  },
+  {
+    title: "Heaven Match",
+    tagline: "A matchmaking platform focused on meaningful connections",
+    description:
+      "Built a full-stack matchmaking application with a responsive React interface, user authentication, and profile management workflows. The project demonstrates end-to-end application development across frontend, backend, and database layers.",
+    tech: ["React", "Tailwind CSS", "Node.js", "Express.js", "MySQL"],
+    liveUrl: "https://heaven-match.vercel.app/",
+    githubUrl: "https://github.com/hariprakash0804/Heaven-Match",
+    color: "#6B2148",
+    category: "Full Stack",
+    featured: true,
+    imageUrl: "/heaven_match_preview.png",
+  },
+  {
+    title: "Digital Canteen",
+    tagline: "Campus food ordering and takeaway management",
+    description:
+      "Developed a campus-focused food ordering application with dedicated workflows for students, shop owners, and administrators. The platform supports user access, order management, and a streamlined takeaway experience.",
+    tech: ["React", "Tailwind CSS", "MongoDB"],
+    liveUrl: "https://canten.netlify.app",
+    githubUrl: "https://github.com/hariprakash0804/Digital-Canteen",
+    color: "#0D1F3C",
+    category: "Web Application",
+    featured: false,
+    imageUrl: "/canteen_preview.png",
+  },
+  {
+    title: "Tic-Tac-Toe Game",
+    tagline: "A classic strategy game built with browser technologies",
+    description:
+      "Created an interactive browser-based game using JavaScript, demonstrating game logic, DOM manipulation, user interaction, and responsive interface design.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    liveUrl: "https://tictactoeprojecthari.netlify.app",
+    githubUrl: "https://github.com/hariprakash0804/tictactoe",
+    color: "#1A0A2E",
+    category: "Frontend",
+    featured: false,
+    imageUrl: "/tictactoe_preview.png",
+  },
+];
 
 /* ------------------------------------------------------------------ */
 /*  Experience                                                         */
@@ -246,6 +294,18 @@ export type Experience = {
 };
 
 export const experience: Experience[] = [
+  {
+    role: "AI Engineer",
+    company: "Global Knowledge Technologies",
+    duration: "Jan 2026 – Sep 2026",
+    location: "India",
+    bullets: [
+      "Contributed to AetherLMS, working across a large application spanning 42 domains and approximately 1,100 features.",
+      "Worked on frontend development and UI regression across a 27-file change set using React.js, Next.js, and TypeScript.",
+      "Worked with backend APIs and data workflows using Node.js, Express.js, PostgreSQL, and Sequelize with TypeScript.",
+      "Contributed to a traceability toolchain involving Zustand and React Native, and worked with Python/FastAPI, Redis, and Docker in the broader stack.",
+    ],
+  },
   {
     role: "Full Stack Developer Intern",
     company: "Strackit",
@@ -482,7 +542,7 @@ export const codingProfiles: CodingProfile[] = [
   {
     platform: "LinkedIn",
     username: "Hariprakash A",
-    url: "https://www.linkedin.com/in/hariprakash-a-55bab6261",
+    url: "https://www.linkedin.com/in/hariprakashanbarasan",
     stats: "Professional Network",
   },
 ];
@@ -512,7 +572,7 @@ export const softSkills: string[] = [
 export const additionalInfo = {
   languages: ["Tamil", "English", "Kannada(Native)"],
   hobbies: ["Reading Books", "Listening to Music", "Exploring Tech"],
-  interestedDomains: ["IoT", "Cybersecurity", "AI/ML", "Full Stack Development"],
+  interestedDomains: ["Full Stack Engineering", "AI Engineering", "LLM Applications", "Backend Architecture", "Cloud & DevOps"],
 };
 
 /* ------------------------------------------------------------------ */
@@ -540,52 +600,64 @@ export const timeline: TimelineEvent[] = [
     type: "education",
   },
   {
-    date: "2022",
-    title: "B.Tech IT Started",
-    subtitle: "K.S.R Institute for Engineering and Technology, Tiruchengode",
+    date: "2022 – 2026",
+    title: "B.Tech in Information Technology",
+    subtitle: "K.S.R Institute for Engineering and Technology, Tiruchengode — CGPA 8.343",
     type: "education",
   },
   {
     date: "2023",
-    title: "World Record Holder",
+    title: "World Record Recognition",
     subtitle: "TanMillets — Asian Book of World Records",
     type: "achievement",
   },
   {
-    date: "Mar 2024",
+    date: "Mar – May 2024",
     title: "Full Stack Developer Intern",
-    subtitle: "Strackit (Virtual)",
+    subtitle: "Strackit (Remote)",
     type: "work",
   },
   {
-    date: "Jun 2024",
+    date: "Jun – Jul 2024",
     title: "Cloud Computing & Big Data Intern",
-    subtitle: "YBI Foundation (Virtual)",
+    subtitle: "YBI Foundation (Remote)",
     type: "work",
   },
   {
     date: "2024",
-    title: "Paper Presentations",
-    subtitle: "ML on Mining Detection & HCI Design",
+    title: "Technical Paper Presentations",
+    subtitle: "Machine Learning on Excessive Mining Detection; Human Computer Interface Design",
     type: "paper",
   },
   {
     date: "2024",
-    title: "7+ Certifications Earned",
+    title: "Certifications & Technical Programs",
     subtitle: "Google Cloud, GDSC, Infosys Springboard, GUVI",
     type: "certification",
   },
   {
-    date: "2026",
-    title: "LegalBuddy AI Launched",
-    subtitle: "RAG-based AI legal guidance platform",
-    type: "achievement",
+    date: "Jan – Sep 2026",
+    title: "AI Engineer",
+    subtitle: "Global Knowledge Technologies — 9 months of professional experience",
+    type: "work",
   },
   {
     date: "2026",
-    title: "Paper Presentations",
-    subtitle: "Enhancing Legal Literacy Through LegalBuddy AI Problem Driven Design With Superior Outcome Metric",
-    type: "paper",
+    title: "LegalBuddy AI",
+    subtitle: "RAG-based AI legal literacy platform and research presentation",
+    type: "achievement",
+  },
+  {
+    date: "Dec 2026",
+    title: "SkillForge AI",
+    subtitle: "AI-assisted technical assessment platform with analytics and administration",
+    type: "achievement",
+  },
+  {
+    date: "Dec 2026",
+    title: "PetShop 2.0",
+    subtitle: "Multi-vendor pet commerce platform with seller and live-pet workflows",
+    type: "achievement",
   },
 ];
 

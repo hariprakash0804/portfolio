@@ -28,6 +28,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(6, 182, 212, 0.08), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 20%, rgba(139, 92, 246, 0.06), transparent);
 }
 
 ::selection {
@@ -137,16 +141,27 @@ body {
 .glow-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 1rem;
-  background: var(--surface);
-  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  background: linear-gradient(
+    145deg,
+    rgba(16, 16, 28, 0.85) 0%,
+    rgba(10, 10, 18, 0.94) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px -15px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
 }
 
 .glow-card:hover {
-  border-color: rgba(6, 182, 212, 0.3);
-  box-shadow: 0 0 24px rgba(6, 182, 212, 0.1),
-              0 8px 32px rgba(0, 0, 0, 0.3);
+  border-color: rgba(6, 182, 212, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 28px rgba(6, 182, 212, 0.12),
+    0 16px 40px -12px rgba(0, 0, 0, 0.65);
 }
 
 /* Shine overlay on hover */
@@ -222,16 +237,51 @@ body {
 
 /* Section divider */
 .section-divider {
+  position: relative;
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(6, 182, 212, 0.3),
-    rgba(139, 92, 246, 0.3),
+    rgba(6, 182, 212, 0.25),
+    rgba(139, 92, 246, 0.35),
+    rgba(6, 182, 212, 0.25),
     transparent
   );
   margin: 0 auto;
-  max-width: 80%;
+  max-width: 82%;
+}
+
+.section-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+}
+
+/* Subtle dot-grid surface texture */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float,
+  .animate-float-reverse,
+  .animate-float-slow,
+  .animate-pulse-glow,
+  .animate-spin-slow,
+  .animate-heartbeat,
+  .gradient-text-animated {
+    animation: none !important;
+  }
 }
 
 /* Glass morphism */

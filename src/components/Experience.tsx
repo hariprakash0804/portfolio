@@ -52,16 +52,16 @@ export function Experience() {
                   className="glow-card rounded-2xl p-6"
                 >
                   <div
-                    className={`flex items-center gap-2 text-sm text-accent ${
-                      i % 2 === 0 ? "md:justify-end" : ""
+                    className={`inline-flex items-center gap-2 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 font-mono text-xs font-medium text-accent ${
+                      i % 2 === 0 ? "md:ml-auto" : ""
                     }`}
                   >
-                    <Briefcase size={14} />
+                    <Briefcase size={12} />
                     {job.duration}
                   </div>
-                  <h3 className="mt-2 text-xl font-semibold">{job.role}</h3>
-                  <p className="text-muted">
-                    {job.company} · {job.location}
+                  <h3 className="mt-3 text-xl font-semibold text-foreground">{job.role}</h3>
+                  <p className="mt-0.5 text-sm font-medium text-muted">
+                    <span className="text-foreground/80">{job.company}</span> · {job.location}
                   </p>
                   <ul
                     className={`mt-4 space-y-2 text-sm text-muted ${

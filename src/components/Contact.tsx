@@ -50,24 +50,41 @@ export function Contact() {
           <motion.div variants={fadeUp} className="space-y-8">
             <div className="space-y-4">
               {[
-                { icon: Mail, label: "Email", value: personal.email },
-                { icon: Phone, label: "Phone", value: personal.phone },
+                { icon: Mail, label: "Email", value: personal.email, href: `mailto:${personal.email}` },
+                { icon: Phone, label: "Phone", value: personal.phone, href: `tel:${personal.phone}` },
                 { icon: MapPin, label: "Location", value: personal.location },
-              ].map(({ icon: Icon, label, value }) => (
-                <motion.div
-                  key={label}
-                  whileHover={{ x: 6 }}
-                  className="glow-card flex items-center gap-4 rounded-xl p-4"
-                >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10 text-accent">
-                    <Icon size={20} />
-                  </div>
-                  <div>
-                    <div className="text-sm text-muted">{label}</div>
-                    <div className="font-medium">{value}</div>
-                  </div>
-                </motion.div>
-              ))}
+              ].map(({ icon: Icon, label, value, href }) => {
+                const content = (
+                  <>
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-gradient-to-br from-accent/15 to-accent-secondary/10 text-accent shadow-[0_0_16px_rgba(6,182,212,0.1)]">
+                      <Icon size={20} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-mono uppercase tracking-wider text-muted">{label}</div>
+                      <div className="mt-0.5 font-medium text-foreground">{value}</div>
+                    </div>
+                  </>
+                );
+
+                return href ? (
+                  <motion.a
+                    key={label}
+                    href={href}
+                    whileHover={{ x: 6 }}
+                    className="glow-card flex items-center gap-4 rounded-xl p-4 transition-colors hover:border-accent/40"
+                  >
+                    {content}
+                  </motion.a>
+                ) : (
+                  <motion.div
+                    key={label}
+                    whileHover={{ x: 6 }}
+                    className="glow-card flex items-center gap-4 rounded-xl p-4"
+                  >
+                    {content}
+                  </motion.div>
+                );
+              })}
             </div>
 
             <div>
@@ -113,7 +130,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, name: e.target.value })
                   }
-                  className="w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-accent focus:shadow-[0_0_0_3px_rgba(6,182,212,0.1)]"
+                  className="w-full rounded-xl border border-white/10 bg-background/80 px-4 py-3 text-foreground placeholder:text-muted/50 outline-none transition-all focus:border-accent focus:bg-background focus:shadow-[0_0_0_3px_rgba(6,182,212,0.12)]"
                   placeholder="Your name"
                 />
               </div>
@@ -129,7 +146,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, email: e.target.value })
                   }
-                  className="w-full rounded-xl border border-white/10 bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-accent focus:shadow-[0_0_0_3px_rgba(6,182,212,0.1)]"
+                  className="w-full rounded-xl border border-white/10 bg-background/80 px-4 py-3 text-foreground placeholder:text-muted/50 outline-none transition-all focus:border-accent focus:bg-background focus:shadow-[0_0_0_3px_rgba(6,182,212,0.12)]"
                   placeholder="your@email.com"
                 />
               </div>
@@ -148,7 +165,7 @@ export function Contact() {
                   onChange={(e) =>
                     setFormState({ ...formState, message: e.target.value })
                   }
-                  className="w-full resize-none rounded-xl border border-white/10 bg-background px-4 py-3 text-foreground outline-none transition-all focus:border-accent focus:shadow-[0_0_0_3px_rgba(6,182,212,0.1)]"
+                  className="w-full resize-none rounded-xl border border-white/10 bg-background/80 px-4 py-3 text-foreground placeholder:text-muted/50 outline-none transition-all focus:border-accent focus:bg-background focus:shadow-[0_0_0_3px_rgba(6,182,212,0.12)]"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -156,7 +173,7 @@ export function Contact() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-secondary py-3.5 font-semibold text-white transition-shadow hover:shadow-lg hover:shadow-accent/25"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-accent to-accent-secondary py-3.5 font-semibold text-white shadow-[0_0_24px_rgba(6,182,212,0.25)] transition-all hover:shadow-[0_0_32px_rgba(6,182,212,0.4)]"
               >
                 <AnimatePresence mode="wait">
                   {submitted ? (

@@ -27,7 +27,7 @@ function AnimatedPercent({ level }: { level: number }) {
     return () => clearInterval(interval);
   }, [isInView, level]);
 
-  return <span ref={ref}>{count}%</span>;
+  return <span ref={ref} className="tabular-nums">{count}%</span>;
 }
 
 function SkillBar({ name, level }: { name: string; level: number }) {
@@ -39,16 +39,16 @@ function SkillBar({ name, level }: { name: string; level: number }) {
           <AnimatedPercent level={level} />
         </span>
       </div>
-      <div className="h-2.5 overflow-hidden rounded-full bg-white/5">
+      <div className="h-2.5 overflow-hidden rounded-full border border-white/[0.05] bg-white/[0.04] p-[1px]">
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: `${level}%` }}
           viewport={{ once: true }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-          className="relative h-full rounded-full bg-gradient-to-r from-accent to-accent-secondary"
+          className="relative h-full rounded-full bg-gradient-to-r from-accent via-cyan-400 to-accent-secondary shadow-[0_0_12px_rgba(6,182,212,0.45)]"
         >
-          {/* Glow trail */}
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-accent to-accent-secondary blur-sm opacity-50" />
+          {/* Subtle top sheen */}
+          <div className="absolute inset-x-0 top-0 h-[1px] rounded-full bg-white/40" />
         </motion.div>
       </div>
     </div>
@@ -92,11 +92,12 @@ export function Skills() {
               variants={fadeUp}
               whileHover={{ y: -4 }}
             >
-              <SpotlightCard className="p-6">
-                <h3 className="mb-6 flex items-center gap-2 text-lg font-semibold">
-                  <span className="text-xl">{categoryIcons[category.category] || "📦"}</span>
-                  <span className="h-2 w-2 rounded-full bg-accent" />
-                  {category.category}
+              <SpotlightCard className="p-6 h-full">
+                <h3 className="mb-6 flex items-center gap-3 text-lg font-semibold">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/20 bg-accent/10 text-lg">
+                    {categoryIcons[category.category] || "📦"}
+                  </span>
+                  <span>{category.category}</span>
                 </h3>
                 <div className="space-y-4">
                   {category.skills.map((skill) => (

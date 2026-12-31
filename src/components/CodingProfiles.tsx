@@ -55,19 +55,21 @@ export function CodingProfiles() {
                 className="glow-card group relative overflow-hidden rounded-2xl p-6"
               >
                 {/* Gradient accent strip */}
-                <div className={`absolute top-0 left-0 h-1 w-full bg-gradient-to-r ${gradient}`} />
+                <div className={`absolute top-0 left-0 h-[2px] w-full bg-gradient-to-r ${gradient} opacity-80 transition-opacity group-hover:opacity-100`} />
 
                 <div className="flex items-center gap-4">
-                  <div className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} text-white shadow-lg`}>
+                  <div className={`flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${gradient} text-white shadow-lg transition-transform duration-300 group-hover:scale-105`}>
                     <Icon size={24} />
                   </div>
                   <div className="flex-1">
-                    <div className="text-lg font-semibold text-foreground group-hover:text-accent transition-colors">
+                    <div className="text-lg font-semibold text-foreground transition-colors group-hover:text-accent">
                       {profile.platform}
                     </div>
-                    <div className="text-sm text-muted">@{profile.username}</div>
+                    <div className="font-mono text-xs text-muted">@{profile.username}</div>
                     {profile.stats && (
-                      <div className="mt-1 text-xs text-accent">{profile.stats}</div>
+                      <div className="mt-1.5 inline-block rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-xs font-medium text-accent">
+                        {profile.stats}
+                      </div>
                     )}
                   </div>
                   <ExternalLink

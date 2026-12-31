@@ -38,11 +38,11 @@ export function Footer() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          whileHover={{ y: -4 }}
-          className="group flex items-center gap-2 font-mono text-sm text-accent transition-all hover:text-foreground"
+          whileHover={{ y: -3 }}
+          className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 font-mono text-xs text-accent backdrop-blur-md transition-all hover:border-accent/40 hover:bg-accent/10 hover:text-foreground"
         >
           <span>Back to top</span>
-          <ArrowUp size={14} className="transition-transform group-hover:-translate-y-1" />
+          <ArrowUp size={14} className="transition-transform group-hover:-translate-y-0.5" />
         </motion.a>
       </div>
     </footer>

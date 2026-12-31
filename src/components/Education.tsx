@@ -33,7 +33,7 @@ export function Education() {
                 whileHover={{ x: 8 }}
                 className="glow-card group flex flex-col sm:flex-row gap-4 sm:gap-6 rounded-2xl p-6"
               >
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent transition-all group-hover:bg-accent/20 group-hover:scale-110">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-accent/20 bg-gradient-to-br from-accent/15 to-accent-secondary/10 text-accent shadow-[0_0_20px_rgba(6,182,212,0.12)] transition-all group-hover:scale-110 group-hover:border-accent/40">
                   <motion.div
                     initial={{ rotate: 0 }}
                     whileInView={{ rotate: [0, -10, 10, -5, 0] }}
@@ -44,27 +44,30 @@ export function Education() {
                   </motion.div>
                 </div>
                 <div className="flex-1">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="text-lg font-semibold">{item.degree}</h3>
-                    <span className={`rounded-full px-3 py-0.5 text-xs font-medium ${
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h3 className="text-lg font-semibold text-foreground">{item.degree}</h3>
+                    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-0.5 font-mono text-xs font-medium ${
                       isOngoing
-                        ? "bg-emerald-400/10 text-emerald-400"
-                        : "bg-white/5 text-muted"
+                        ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-400"
+                        : "border-white/10 bg-white/[0.04] text-muted"
                     }`}>
-                      {isOngoing ? "🟢 Ongoing" : item.year}
+                      {isOngoing && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      )}
+                      {isOngoing ? "Ongoing" : item.year}
                     </span>
                   </div>
-                  <p className="mt-1 text-accent">{item.school}</p>
-                  <p className="mt-2 text-sm text-muted font-medium">{item.note}</p>
+                  <p className="mt-1 text-sm font-medium text-accent">{item.school}</p>
+                  <p className="mt-2 text-sm text-muted">{item.note}</p>
                   {/* Progress bar for ongoing */}
                   {isOngoing && (
-                    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-white/5">
+                    <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full border border-white/5 bg-white/5">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: "70%" }}
                         viewport={{ once: true }}
                         transition={{ duration: 1.5, delay: 0.3 }}
-                        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-secondary"
+                        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-secondary shadow-[0_0_10px_rgba(6,182,212,0.5)]"
                       />
                     </div>
                   )}

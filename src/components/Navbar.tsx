@@ -38,7 +38,7 @@ export function Navbar() {
         className={cn(
           "fixed top-0 right-0 left-0 z-50 transition-all duration-500",
           scrolled
-            ? "border-b border-white/5 bg-background/70 backdrop-blur-xl shadow-lg shadow-black/10"
+            ? "border-b border-white/[0.08] bg-[#050508]/80 backdrop-blur-2xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.7)]"
             : "bg-transparent",
         )}
       >
@@ -67,13 +67,13 @@ export function Navbar() {
             </span>
           </a>
 
-          <ul className="hidden items-center gap-1 md:flex">
+          <ul className="hidden items-center gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1 backdrop-blur-md md:flex">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   className={cn(
-                    "relative rounded-lg px-3 py-2 text-sm transition-colors",
+                    "relative block rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                     activeSection === link.href.slice(1)
                       ? "text-accent"
                       : "text-muted hover:text-foreground",
@@ -83,7 +83,7 @@ export function Navbar() {
                   {activeSection === link.href.slice(1) && (
                     <motion.span
                       layoutId="nav-indicator"
-                      className="absolute inset-0 -z-10 rounded-lg bg-accent/10"
+                      className="absolute inset-0 -z-10 rounded-full border border-accent/25 bg-accent/10 shadow-[0_0_15px_rgba(6,182,212,0.15)]"
                       transition={{ type: "spring", stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -94,7 +94,7 @@ export function Navbar() {
 
           <a
             href="#contact"
-            className="hidden rounded-full bg-gradient-to-r from-accent to-accent-secondary px-5 py-2.5 text-sm font-medium text-white transition-all hover:shadow-lg hover:shadow-accent/25 md:inline-block"
+            className="hidden rounded-full bg-gradient-to-r from-accent to-accent-secondary px-5 py-2 text-sm font-semibold text-white shadow-[0_0_20px_rgba(6,182,212,0.2)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(6,182,212,0.4)] md:inline-block"
           >
             Get in touch
           </a>

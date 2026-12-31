@@ -37,7 +37,7 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
   }, [isInView, target]);
 
   return (
-    <span ref={ref} className="text-4xl font-bold gradient-text-animated sm:text-5xl">
+    <span ref={ref} className="text-4xl font-bold tabular-nums gradient-text-animated sm:text-5xl">
       {count}{suffix}
     </span>
   );
@@ -64,7 +64,7 @@ export function Statistics() {
               whileHover={{ y: -6, scale: 1.02 }}
               className="glow-card group flex flex-col items-center rounded-2xl p-8 text-center"
             >
-              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-accent/10 text-accent transition-colors group-hover:bg-accent/20">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-accent/20 bg-gradient-to-br from-accent/15 to-accent-secondary/10 text-accent shadow-[0_0_20px_rgba(6,182,212,0.12)] transition-all duration-300 group-hover:scale-110 group-hover:border-accent/40 group-hover:shadow-[0_0_28px_rgba(6,182,212,0.25)]">
                 <Icon size={24} />
               </div>
               <CountUp target={stat.numericValue} suffix={stat.suffix} />
